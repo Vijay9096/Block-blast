@@ -1,23 +1,25 @@
-function goto(screenId) {
+function goto(id) {
 const screens = document.querySelectorAll('.screen');
 
 screens.forEach(screen => {
     screen.classList.add('hidden');
 });
 
-const targetScreen = document.getElementById(screenId);
+const targetScreen = document.getElementById(id);
 
 if (targetScreen) {
     targetScreen.classList.remove('hidden');
 } else {
     console.error('Screen not found:', screenId);
 }
-
+if (id === 'levels') {
+  refreshLevelChecks();
+}
   const menuContainer = document.getElementById('menu-container');
   const menuPopup = document.getElementById('menu-popup');
   const hideOnScreens = [
     'themes-screen','settings-screen','achievements-screen',
-    'profile-screen','daily-screen','rewards-screen','shop-screen',
+    'profile-screen','daily-screen','rewards-screen','shop-screen'
   ];
   const shouldHide = hideOnScreens.includes(id);
   if (menuContainer) menuContainer.style.display = shouldHide ? 'none' : 'block';

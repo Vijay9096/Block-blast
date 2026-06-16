@@ -5,7 +5,7 @@ function chooseDifficulty(diff) {
         unlockedLevels[diff] = {};
         localStorage.setItem("unlockedLevels", JSON.stringify(unlockedLevels));
     }
-    goto("categories");
+    goto("levels");
 }
 let currentDifficulty = localStorage.getItem("currentDifficulty") || "easy";
 const difficulties = ["easy", "normal", "hard"];

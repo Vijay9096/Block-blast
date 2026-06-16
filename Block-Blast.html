@@ -47,9 +47,9 @@
 <div id="mode-screen" class="screen hidden">
   <h1>Choose mode</h1>
   <div id="mode-buttons">
-    <button onclick="waitForButtonActive(function(){ chooseMode('classic'); })">classic</button>
-    <button onclick="waitForButtonActive(function(){ chooseMode('level'); })">level</button>
-    <button onclick="waitForButtonActive(function(){ goto('difficulty-screen'); })">Back</button>
+    <button data-mode="classic"onclick="waitForButtonActive(function(){ chooseMode('classic'); })">Classic</button>
+    <button data-mode="level"onclick="waitForButtonActive(function(){ chooseMode('level'); })">Level</button>
+    <button onclick="waitForButtonActive(function(){ goto('start'); })">Back</button>
   </div>
 </div>
 <!-- DIFFICULTY -->
@@ -59,14 +59,14 @@
     <button data-diff="easy" onclick="waitForButtonActive(function(){ chooseDifficulty('easy'); })">Easy</button>
     <button data-diff="normal" onclick="waitForButtonActive(function(){ chooseDifficulty('normal'); })">Normal</button>
     <button data-diff="hard" onclick="waitForButtonActive(function(){ chooseDifficulty('hard'); })">Hard</button>
-    <button id="difficulty-back" onclick="waitForButtonActive(function(){ goto('start'); })">Back</button>
+    <button id="difficulty-back" onclick="waitForButtonActive(function(){ goto('mode-screen'); })">Back</button>
   </div>
 </div>
 <!-- LEVELS -->
 <div id="levels" class="screen hidden">
   <h1 id="level-title"></h1>
   <div id="level-grid"></div>
-  <button onclick="waitForButtonActive(function(){ goto('categories'); })">Back</button>
+  <button onclick="waitForButtonActive(function(){ goto('difficulty-screen'); })">Back</button>
 </div>
 <!-- GAME -->
 <div id="game" class="screen hidden">
